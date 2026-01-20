@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نموذج دراسة جدوى المشروع - Omar Osama</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c5aa0;
+            --secondary-color: #4a90e2;
+            --accent-color: #1a73e8;
+            --light-color: #f8f9fa;
+            --dark-color: #333;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: var(--dark-color);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: var(--border-radius);
+            z-index: -1;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: white;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h2 {
+            font-size: 1.3rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+        }
+        
+        .header .name-badge {
+            background-color: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 50px;
+            margin-top: 10px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .form-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 40px;
+            margin-bottom: 40px;
+            transition: var(--transition);
+        }
+        
+        .form-container:hover {
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .user-info-section {
+            background: linear-gradient(to right, #e3f2fd, #f3e5f5);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 30px;
+            border-right: 5px solid var(--primary-color);
+        }
+        
+        .user-info-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            font-size: 1.4rem;
+        }
+        
+        .user-info-title i {
+            margin-left: 10px;
+            font-size: 1.6rem;
+        }
+        
+        .user-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eaeaea;
+            transition: var(--transition);
+        }
+        
+        .section:hover {
+            border-bottom-color: var(--secondary-color);
+        }
+        
+        .section:last-of-type {
+            border-bottom: none;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            padding: 15px 20px;
+            background-color: rgba(74, 144, 226, 0.05);
+            border-radius: var(--border-radius);
+            border-right: 4px solid var(--primary-color);
+        }
+        
+        .section-icon {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 10px rgba(44, 90, 160, 0.2);
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #444;
+            font-size: 1.05rem;
+        }
+        
+        .label-icon {
+            margin-left: 10px;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: #fdfdfd;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+            background-color: white;
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            background-color: #f8f9fa;
+            padding: 12px 20px;
+            border-radius: 8px;
+            transition: var(--transition);
+            border: 1px solid #e9ecef;
+        }
+        
+        .checkbox-option:hover {
+            background-color: #e9ecef;
+            transform: translateY(-2px);
+        }
+        
+        .checkbox-option input {
+            width: auto;
+            margin-left: 10px;
+        }
+        
+        .required::after {
+            content: " *";
+            color: var(--danger-color);
+            font-weight: bold;
+        }
+        
+        .optional {
+            color: #6c757d;
+            font-weight: normal;
+            font-size: 0.9rem;
+        }
+        
+        .submit-container {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px dashed #d0d7e0;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 6px 20px rgba(44, 90, 160, 0.3);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(44, 90, 160, 0.4);
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+        }
+        
+        .submit-btn:active {
+            transform: translateY(-2px);
+        }
+        
+        .whatsapp-info {
+            margin-top: 20px;
+            font-size: 1rem;
+            color: #555;
+            padding: 15px;
+            background-color: #f1f8ff;
+            border-radius: var(--border-radius);
+            display: inline-block;
+        }
+        
+        .whatsapp-info i {
+            color: #25D366;
+            margin-left: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .progress-container {
+            margin-bottom: 30px;
+            background-color: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .section-note {
+            background-color: #f0f7ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-right: 4px solid var(--secondary-color);
+            font-size: 0.95rem;
+            color: #555;
+        }
+        
+        .save-indicator {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background-color: var(--success-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: none;
+            z-index: 1000;
+            animation: fadeInOut 3s ease;
+        }
+        
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateY(10px); }
+            20% { opacity: 1; transform: translateY(0); }
+            80% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(10px); }
+        }
+        
+        .clear-btn {
+            background: linear-gradient(135deg, #6c757d, #868e96);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-left: 15px;
+        }
+        
+        .clear-btn:hover {
+            background: linear-gradient(135deg, #868e96, #6c757d);
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .form-container {
+                padding: 25px;
+            }
+            
+            .section-title {
+                font-size: 1.3rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .checkbox-group {
+                gap: 10px;
+            }
+            
+            .checkbox-option {
+                width: 100%;
+            }
+            
+            .save-indicator {
+                left: 10px;
+                right: 10px;
+                bottom: 10px;
+                text-align: center;
+            }
+            
+            .clear-btn {
+                margin-left: 0;
+                margin-top: 10px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1>نموذج دراسة جدوى المشروع</h1>
+                <h2>استمارة تقييم المشاريع الاستثمارية - النسخة المحسنة</h2>
+                <div class="name-badge">
+                    <i class="fas fa-user"></i> Omar Osama
+                </div>
+            </div>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <div class="progress-text">
+                <span>مستوى إكمال النموذج</span>
+                <span id="progressPercent">0%</span>
+            </div>
+        </div>
+        
+        <form class="form-container" id="projectFeasibilityForm">
+            <!-- معلومات المستخدم -->
+            <div class="user-info-section">
+                <div class="user-info-title">
+                    <i class="fas fa-id-card"></i>
+                    <span>معلومات مقدم الطلب</span>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="clientName" class="required">
+                            <i class="fas fa-user label-icon"></i>
+                            اسم العميل / مقدم الطلب
+                        </label>
+                        <input type="text" id="clientName" name="clientName" required placeholder="الرجاء إدخال الاسم الكامل">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="clientGovernorate" class="required">
+                            <i class="fas fa-map-marker-alt label-icon"></i>
+                            المحافظة
+                        </label>
+                        <select id="clientGovernorate" name="clientGovernorate" required>
+                            <option value="">اختر المحافظة</option>
+                            <option value="القاهرة">القاهرة</option>
+                            <option value="الجيزة">الجيزة</option>
+                            <option value="الإسكندرية">الإسكندرية</option>
+                            <option value="الدقهلية">الدقهلية</option>
+                            <option value="البحر الأحمر">البحر الأحمر</option>
+                            <option value="البحيرة">البحيرة</option>
+                            <option value="الفيوم">الفيوم</option>
+                            <option value="الغربية">الغربية</option>
+                            <option value="الإسماعيلية">الإسماعيلية</option>
+                            <option value="المنوفية">المنوفية</option>
+                            <option value="المنيا">المنيا</option>
+                            <option value="القليوبية">القليوبية</option>
+                            <option value="الوادي الجديد">الوادي الجديد</option>
+                            <option value="السويس">السويس</option>
+                            <option value="أسوان">أسوان</option>
+                            <option value="أسيوط">أسيوط</option>
+                            <option value="بني سويف">بني سويف</option>
+                            <option value="بورسعيد">بورسعيد</option>
+                            <option value="دمياط">دمياط</option>
+                            <option value="الشرقية">الشرقية</option>
+                            <option value="جنوب سيناء">جنوب سيناء</option>
+                            <option value="كفر الشيخ">كفر الشيخ</option>
+                            <option value="مطروح">مطروح</option>
+                            <option value="الأقصر">الأقصر</option>
+                            <option value="قنا">قنا</option>
+                            <option value="شمال سيناء">شمال سيناء</option>
+                            <option value="سوهاج">سوهاج</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="section-note">
+                    <i class="fas fa-info-circle" style="margin-left: 5px; color: var(--primary-color);"></i>
+                    هذه المعلومات ضرورية لتحديد هوية مقدم الطلب وتسهيل التواصل.
+                </div>
+            </div>
+            
+            <!-- القسم 1: مقدمة عن فكرة المشروع -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">1️⃣</div>
+                    <div class="section-title">مقدمة عن فكرة المشروع</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="projectIdea" class="required">
+                        <i class="fas fa-lightbulb label-icon"></i>
+                        فكرة المشروع باختصار؟
+                    </label>
+                    <textarea id="projectIdea" name="projectIdea" required placeholder="اشرح فكرة المشروع بشكل مختصر وواضح..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="problemSolved" class="required">
+                        <i class="fas fa-exclamation-triangle label-icon"></i>
+                        المشكلة التي يحلها المشروع أو الاحتياج الموجود؟
+                    </label>
+                    <textarea id="problemSolved" name="problemSolved" required placeholder="ما هي المشكلة التي يحلها مشروعك أو الاحتياج الذي يلبيّه؟"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="projectImportance">
+                        <i class="fas fa-star label-icon"></i>
+                        لماذا المشروع مهم الآن؟ <span class="optional">(اختياري)</span>
+                    </label>
+                    <textarea id="projectImportance" name="projectImportance" placeholder="اشرح أهمية المشروع في الوقت الحالي..."></textarea>
+                </div>
+            </div>
+            
+            <!-- القسم 2: مبررات اختيار المشروع -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">2️⃣</div>
+                    <div class="section-title">مبررات اختيار المشروع</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="selectionReasons">
+                        <i class="fas fa-check-circle label-icon"></i>
+                        لماذا اخترت هذا المشروع تحديدًا؟ <span class="optional">(اختياري)</span>
+                    </label>
+                    <textarea id="selectionReasons" name="selectionReasons" placeholder="اذكر أسباب اختيارك لهذا المشروع بالتحديد..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-chart-line label-icon"></i>
+                        مبررات الاختيار (يمكن اختيار أكثر من واحد) <span class="optional">(اختياري)</span>
+                    </label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="demand" name="justifications" value="يوجد طلب عليه">
+                            <label for="demand" style="font-weight: normal;">يوجد طلب عليه</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="marketGap" name="justifications" value="يوجد نقص أو فرصة في السوق">
+                            <label for="marketGap" style="font-weight: normal;">يوجد نقص أو فرصة في السوق</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="profitable" name="justifications" value="متوقع أن يكون مربحًا">
+                            <label for="profitable" style="font-weight: normal;">متوقع أن يكون مربحًا</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="expertise" name="justifications" value="لديك خبرة أو ميزة فيه">
+                            <label for="expertise" style="font-weight: normal;">لديك خبرة أو ميزة فيه</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- القسم 3: موقع المشروع ولماذا -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">3️⃣</div>
+                    <div class="section-title">موقع المشروع ولماذا</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="projectLocation" class="required">
+                        <i class="fas fa-map-marker-alt label-icon"></i>
+                        مكان المشروع
+                    </label>
+                    <input type="text" id="projectLocation" name="projectLocation" required placeholder="اذكر المكان المحدد للمشروع...">
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-question-circle label-icon"></i>
+                        أسباب اختيار المكان (يمكن اختيار أكثر من واحد) <span class="optional">(اختياري)</span>
+                    </label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="closeToCustomers" name="locationReasons" value="قريب من العملاء">
+                            <label for="closeToCustomers" style="font-weight: normal;">قريب من العملاء</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="easyAccess" name="locationReasons" value="سهل الوصول">
+                            <label for="easyAccess" style="font-weight: normal;">سهل الوصول</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="suitableForActivity" name="locationReasons" value="مناسب لنوع النشاط">
+                            <label for="suitableForActivity" style="font-weight: normal;">مناسب لنوع النشاط</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="affordable" name="locationReasons" value="سعر الإيجار مناسب">
+                            <label for="affordable" style="font-weight: normal;">سعر الإيجار مناسب</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- القسم 5: وصف المشروع -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">5️⃣</div>
+                    <div class="section-title">وصف المشروع</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="projectGoal" class="required">
+                        <i class="fas fa-bullseye label-icon"></i>
+                        هدف المشروع
+                    </label>
+                    <textarea id="projectGoal" name="projectGoal" required placeholder="ما هو الهدف الرئيسي من المشروع؟"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="projectSize" class="required">
+                            <i class="fas fa-expand-alt label-icon"></i>
+                            حجم المشروع
+                        </label>
+                        <select id="projectSize" name="projectSize" required>
+                            <option value="">اختر حجم المشروع</option>
+                            <option value="صغير">صغير</option>
+                            <option value="متوسط">متوسط</option>
+                            <option value="كبير">كبير</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="activityType" class="required">
+                            <i class="fas fa-briefcase label-icon"></i>
+                            نوع النشاط
+                        </label>
+                        <input type="text" id="activityType" name="activityType" required placeholder="مثال: تجاري، صناعي، خدمي...">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="mainComponents">
+                        <i class="fas fa-cogs label-icon"></i>
+                        المكونات الأساسية للمشروع <span class="optional">(اختياري)</span>
+                    </label>
+                    <textarea id="mainComponents" name="mainComponents" placeholder="اذكر المكونات الأساسية للمشروع..."></textarea>
+                </div>
+            </div>
+            
+            <!-- القسم 6: الجوانب الفنية والتشغيل -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">6️⃣</div>
+                    <div class="section-title">الجوانب الفنية والتشغيل</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="operationMethod" class="required">
+                        <i class="fas fa-cogs label-icon"></i>
+                        كيف سيعمل المشروع على أرض الواقع؟
+                    </label>
+                    <textarea id="operationMethod" name="operationMethod" required placeholder="صف طريقة تشغيل المشروع..."></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="workersCount" class="required">
+                            <i class="fas fa-users label-icon"></i>
+                            عدد العاملين المتوقع
+                        </label>
+                        <input type="number" id="workersCount" name="workersCount" required min="1" placeholder="مثال: 5">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="workSchedule">
+                            <i class="fas fa-clock label-icon"></i>
+                            مواعيد العمل المتوقعة <span class="optional">(اختياري)</span>
+                        </label>
+                        <input type="text" id="workSchedule" name="workSchedule" placeholder="مثال: 9 صباحًا - 5 مساءً">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- قسم الإنتاج والسوق -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">📈</div>
+                    <div class="section-title">الإنتاج والسوق</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productService" class="required">
+                        <i class="fas fa-box label-icon"></i>
+                        ماذا ستقدم؟ (المنتج/الخدمة)
+                    </label>
+                    <textarea id="productService" name="productService" required placeholder="صف المنتج أو الخدمة التي سيقدمها المشروع..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="targetAudience" class="required">
+                        <i class="fas fa-users label-icon"></i>
+                        الفئة المستهدفة
+                    </label>
+                    <textarea id="targetAudience" name="targetAudience" required placeholder="صف الفئة المستهدفة من العملاء..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="salesMethod">
+                        <i class="fas fa-shopping-cart label-icon"></i>
+                        طريقة البيع أو التقديم <span class="optional">(اختياري)</span>
+                    </label>
+                    <textarea id="salesMethod" name="salesMethod" placeholder="صف طريقة البيع أو تقديم الخدمة..."></textarea>
+                </div>
+            </div>
+            
+            <!-- قسم التقييم النهائي -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">📋</div>
+                    <div class="section-title">التقييم النهائي</div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="feasibility" class="required">
+                            <i class="fas fa-check-double label-icon"></i>
+                            هل المشروع قابل للتنفيذ؟
+                        </label>
+                        <select id="feasibility" name="feasibility" required>
+                            <option value="">اختر الإجابة</option>
+                            <option value="نعم، قابل للتنفيذ بشكل كبير">نعم، قابل للتنفيذ بشكل كبير</option>
+                            <option value="قابل للتنفيذ مع بعض التحديات">قابل للتنفيذ مع بعض التحديات</option>
+                            <option value="تنفيذه صعب">تنفيذه صعب</option>
+                            <option value="يحتاج دراسة أكثر تعمقًا">يحتاج دراسة أكثر تعمقًا</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="riskWorth" class="required">
+                            <i class="fas fa-balance-scale label-icon"></i>
+                            هل يستحق المخاطرة؟
+                        </label>
+                        <select id="riskWorth" name="riskWorth" required>
+                            <option value="">اختر الإجابة</option>
+                            <option value="نعم يستحق">نعم يستحق</option>
+                            <option value="نعم بشروط">نعم بشروط</option>
+                            <option value="لا يستحق">لا يستحق</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="expectedChallenges">
+                        <i class="fas fa-exclamation-triangle label-icon"></i>
+                        ما هي أهم التحديات المتوقعة؟ <span class="optional">(اختياري)</span>
+                    </label>
+                    <textarea id="expectedChallenges" name="expectedChallenges" placeholder="اذكر أهم التحديات التي تتوقع مواجهتها..."></textarea>
+                </div>
+            </div>
+            
+            <!-- زر الإرسال -->
+            <div class="submit-container">
+                <button type="button" class="submit-btn" onclick="submitForm()">
+                    <i class="fab fa-whatsapp"></i> إرسال النموذج عبر واتساب
+                </button>
+                <button type="button" class="clear-btn" onclick="clearForm()">
+                    <i class="fas fa-broom"></i> مسح النموذج
+                </button>
+                <div class="whatsapp-info">
+                </div>
+            </div>
+        </form>
+    </div>
+    
+    <!-- مؤشر حفظ البيانات -->
+    <div class="save-indicator" id="saveIndicator">
+        <i class="fas fa-save"></i> تم حفظ البيانات تلقائياً
+    </div>
+
+    <script>
+        // تعريف رقم الواتساب
+        const WHATSAPP_NUMBER = "201556527636"; // 01556527636
+        
+        // دالة لحفظ البيانات في LocalStorage
+        function saveFormData() {
+            const formData = {
+                clientName: document.getElementById('clientName').value,
+                clientGovernorate: document.getElementById('clientGovernorate').value,
+                projectIdea: document.getElementById('projectIdea').value,
+                problemSolved: document.getElementById('problemSolved').value,
+                projectImportance: document.getElementById('projectImportance').value,
+                selectionReasons: document.getElementById('selectionReasons').value,
+                projectLocation: document.getElementById('projectLocation').value,
+                projectGoal: document.getElementById('projectGoal').value,
+                projectSize: document.getElementById('projectSize').value,
+                activityType: document.getElementById('activityType').value,
+                mainComponents: document.getElementById('mainComponents').value,
+                operationMethod: document.getElementById('operationMethod').value,
+                workersCount: document.getElementById('workersCount').value,
+                workSchedule: document.getElementById('workSchedule').value,
+                productService: document.getElementById('productService').value,
+                targetAudience: document.getElementById('targetAudience').value,
+                salesMethod: document.getElementById('salesMethod').value,
+                feasibility: document.getElementById('feasibility').value,
+                riskWorth: document.getElementById('riskWorth').value,
+                expectedChallenges: document.getElementById('expectedChallenges').value,
+                
+                // حفظ خيارات checkbox
+                justifications: getCheckedValues('justifications'),
+                locationReasons: getCheckedValues('locationReasons')
+            };
+            
+            localStorage.setItem('projectFeasibilityFormData', JSON.stringify(formData));
+            
+            // عرض مؤشر الحفظ
+            showSaveIndicator();
+        }
+        
+        // دالة لتحميل البيانات من LocalStorage
+        function loadFormData() {
+            const savedData = localStorage.getItem('projectFeasibilityFormData');
+            
+            if (savedData) {
+                const formData = JSON.parse(savedData);
+                
+                // ملء الحقول النصية
+                Object.keys(formData).forEach(key => {
+                    const element = document.getElementById(key);
+                    if (element && element.type !== 'checkbox') {
+                        element.value = formData[key] || '';
+                    }
+                });
+                
+                // ملء خيارات checkbox
+                if (formData.justifications) {
+                    setCheckedValues('justifications', formData.justifications);
+                }
+                
+                if (formData.locationReasons) {
+                    setCheckedValues('locationReasons', formData.locationReasons);
+                }
+                
+                // تحديث شريط التقدم
+                updateProgressBar();
+                
+                console.log('تم تحميل البيانات المحفوظة مسبقاً');
+            }
+        }
+        
+        // دالة لعرض مؤشر الحفظ
+        function showSaveIndicator() {
+            const indicator = document.getElementById('saveIndicator');
+            indicator.style.display = 'block';
+            
+            setTimeout(() => {
+                indicator.style.display = 'none';
+            }, 3000);
+        }
+        
+        // دالة لتعيين قيم خيارات checkbox
+        function setCheckedValues(name, values) {
+            const checkboxes = document.querySelectorAll(`input[name="${name}"]`);
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = values.includes(checkbox.value);
+            });
+        }
+        
+        // تحديث شريط التقدم
+        function updateProgressBar() {
+            const requiredFields = [
+                'clientName', 'clientGovernorate', 'projectIdea', 'problemSolved',
+                'projectLocation', 'projectGoal', 'projectSize', 'activityType',
+                'operationMethod', 'workersCount', 'productService', 'targetAudience',
+                'feasibility', 'riskWorth'
+            ];
+            
+            let filledCount = 0;
+            
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (field && field.value.trim()) {
+                    filledCount++;
+                }
+            });
+            
+            const progressPercentage = Math.round((filledCount / requiredFields.length) * 100);
+            document.getElementById('progressFill').style.width = `${progressPercentage}%`;
+            document.getElementById('progressPercent').textContent = `${progressPercentage}%`;
+            
+            // تغيير لون شريط التقدم حسب النسبة
+            const progressFill = document.getElementById('progressFill');
+            if (progressPercentage < 30) {
+                progressFill.style.background = "linear-gradient(to right, #dc3545, #e35d6a)";
+            } else if (progressPercentage < 70) {
+                progressFill.style.background = "linear-gradient(to right, #ffc107, #ffd54f)";
+            } else {
+                progressFill.style.background = "linear-gradient(to right, var(--primary-color), var(--secondary-color))";
+            }
+        }
+        
+        // دالة لجمع القيم المختارة من checkbox groups
+        function getCheckedValues(name) {
+            const checkboxes = document.querySelectorAll(`input[name="${name}"]:checked`);
+            return Array.from(checkboxes).map(cb => cb.value);
+        }
+        
+        // دالة لمسح النموذج
+        function clearForm() {
+            if (confirm('هل أنت متأكد من رغبتك في مسح جميع البيانات؟')) {
+                // مسح الحقول النصية
+                document.querySelectorAll('input[type="text"], input[type="number"], textarea, select').forEach(field => {
+                    field.value = '';
+                });
+                
+                // مسح خيارات checkbox
+                document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                    checkbox.checked = false;
+                });
+                
+                // مسح البيانات من LocalStorage
+                localStorage.removeItem('projectFeasibilityFormData');
+                
+                // إعادة تعيين شريط التقدم
+                updateProgressBar();
+                
+                alert('تم مسح النموذج بنجاح');
+            }
+        }
+        
+        // دالة لإرسال النموذج
+        function submitForm() {
+            // الحقول المطلوبة فقط
+            const requiredFields = [
+                'clientName', 'clientGovernorate', 'projectIdea', 'problemSolved',
+                'projectLocation', 'projectGoal', 'projectSize', 'activityType',
+                'operationMethod', 'workersCount', 'productService', 'targetAudience',
+                'feasibility', 'riskWorth'
+            ];
+            
+            let isValid = true;
+            let emptyFields = [];
+            
+            // التحقق من الحقول المطلوبة
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (!field.value.trim()) {
+                    isValid = false;
+                    emptyFields.push(fieldId);
+                    field.style.borderColor = '#dc3545';
+                    field.style.backgroundColor = '#fff5f5';
+                } else {
+                    field.style.borderColor = '#e0e0e0';
+                    field.style.backgroundColor = '#fdfdfd';
+                }
+            });
+            
+            if (!isValid) {
+                alert('يرجى ملء جميع الحقول المطلوبة المميزة بعلامة النجمة (*)');
+                // تمركز على أول حقل فارغ
+                document.getElementById(emptyFields[0]).focus();
+                return;
+            }
+            
+            // جمع البيانات من النموذج
+            const formData = {
+                // معلومات المستخدم
+                clientName: document.getElementById('clientName').value,
+                clientGovernorate: document.getElementById('clientGovernorate').value,
+                
+                // معلومات المشروع
+                projectIdea: document.getElementById('projectIdea').value,
+                problemSolved: document.getElementById('problemSolved').value,
+                projectImportance: document.getElementById('projectImportance').value,
+                
+                // مبررات الاختيار
+                selectionReasons: document.getElementById('selectionReasons').value,
+                justifications: getCheckedValues('justifications'),
+                
+                // الموقع
+                projectLocation: document.getElementById('projectLocation').value,
+                locationReasons: getCheckedValues('locationReasons'),
+                
+                // وصف المشروع
+                projectGoal: document.getElementById('projectGoal').value,
+                projectSize: document.getElementById('projectSize').value,
+                activityType: document.getElementById('activityType').value,
+                mainComponents: document.getElementById('mainComponents').value,
+                
+                // التشغيل
+                operationMethod: document.getElementById('operationMethod').value,
+                workersCount: document.getElementById('workersCount').value,
+                workSchedule: document.getElementById('workSchedule').value,
+                
+                // السوق
+                productService: document.getElementById('productService').value,
+                targetAudience: document.getElementById('targetAudience').value,
+                salesMethod: document.getElementById('salesMethod').value,
+                
+                // التقييم النهائي
+                feasibility: document.getElementById('feasibility').value,
+                riskWorth: document.getElementById('riskWorth').value,
+                expectedChallenges: document.getElementById('expectedChallenges').value,
+                
+                // معلومات إضافية
+                developerName: 'Omar Osama',
+                submissionDate: new Date().toLocaleDateString('ar-EG'),
+                submissionTime: new Date().toLocaleTimeString('ar-EG')
+            };
+            
+            // تحويل البيانات إلى نص لواتساب
+            const whatsappMessage = formatWhatsAppMessage(formData);
+            
+            // تشفير الرسالة للرابط
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            
+            // فتح واتساب مع الرسالة
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`, '_blank');
+            
+            // مسح البيانات من LocalStorage
+            localStorage.removeItem('projectFeasibilityFormData');
+            
+            // مسح النموذج
+            clearForm();
+            
+            // عرض رسالة تأكيد
+            alert(`شكرًا ${formData.clientName}! تم إرسال بياناتك بنجاح وسيتم التواصل معك قريبًا.`);
+        }
+        
+        // دالة لتنسيق رسالة واتساب
+        function formatWhatsAppMessage(data) {
+            let message = `*📋 نموذج دراسة جدوى مشروع*\n`;
+            message += `*مقدم من:* ${data.clientName}\n`;
+            message += `*المحافظة:* ${data.clientGovernorate}\n`;
+            message += `*تاريخ التقديم:* ${data.submissionDate} - ${data.submissionTime}\n`;
+            message += `────────────────────\n\n`;
+            
+            message += `*1️⃣ مقدمة عن فكرة المشروع*\n`;
+            message += `• فكرة المشروع: ${data.projectIdea}\n`;
+            message += `• المشكلة التي يحلها: ${data.problemSolved}\n`;
+            if(data.projectImportance) message += `• أهمية المشروع الحالية: ${data.projectImportance}\n`;
+            message += `\n`;
+            
+            message += `*2️⃣ مبررات اختيار المشروع*\n`;
+            if(data.selectionReasons) message += `• أسباب الاختيار: ${data.selectionReasons}\n`;
+            if(data.justifications.length > 0) message += `• المبررات: ${data.justifications.join('، ')}\n`;
+            message += `\n`;
+            
+            message += `*3️⃣ موقع المشروع*\n`;
+            message += `• الموقع: ${data.projectLocation}\n`;
+            if(data.locationReasons.length > 0) message += `• أسباب اختيار الموقع: ${data.locationReasons.join('، ')}\n`;
+            message += `\n`;
+            
+            message += `*4️⃣ وصف المشروع*\n`;
+            message += `• الهدف: ${data.projectGoal}\n`;
+            message += `• الحجم: ${data.projectSize}\n`;
+            message += `• نوع النشاط: ${data.activityType}\n`;
+            if(data.mainComponents) message += `• المكونات الأساسية: ${data.mainComponents}\n`;
+            message += `\n`;
+            
+            message += `*5️⃣ الجوانب الفنية والتشغيل*\n`;
+            message += `• طريقة التشغيل: ${data.operationMethod}\n`;
+            message += `• عدد العاملين: ${data.workersCount}\n`;
+            if(data.workSchedule) message += `• مواعيد العمل: ${data.workSchedule}\n`;
+            message += `\n`;
+            
+            message += `*6️⃣ الإنتاج والسوق*\n`;
+            message += `• المنتج/الخدمة: ${data.productService}\n`;
+            message += `• الفئة المستهدفة: ${data.targetAudience}\n`;
+            if(data.salesMethod) message += `• طريقة البيع: ${data.salesMethod}\n`;
+            message += `\n`;
+            
+            message += `*7️⃣ التقييم النهائي*\n`;
+            message += `• قابلية التنفيذ: ${data.feasibility}\n`;
+            message += `• يستحق المخاطرة: ${data.riskWorth}\n`;
+            if(data.expectedChallenges) message += `• التحديات المتوقعة: ${data.expectedChallenges}\n`;
+            message += `\n`;
+            
+            message += `────────────────────\n`;
+            message += `*تم تطوير النموذج بواسطة:* Omar Osama\n`;
+            message += `*للاستفسار:* 01556527636`;
+            
+            return message;
+        }
+        
+        // تهيئة الأحداث عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحميل البيانات المحفوظة
+            loadFormData();
+            
+            // تحديث شريط التقدم عند تحميل الصفحة
+            updateProgressBar();
+            
+            // إضافة مستمعات الأحداث لحفظ البيانات تلقائياً
+            document.querySelectorAll('input, textarea, select').forEach(field => {
+                field.addEventListener('input', function() {
+                    saveFormData();
+                    updateProgressBar();
+                });
+                
+                field.addEventListener('change', function() {
+                    saveFormData();
+                    updateProgressBar();
+                });
+            });
+            
+            // إضافة مستمعات الأحداث لخيارات checkbox
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    saveFormData();
+                    updateProgressBar();
+                });
+            });
+            
+            // تحذير المستخدم عند محاولة الخروج من الصفحة
+            window.addEventListener('beforeunload', function(e) {
+                const hasData = localStorage.getItem('projectFeasibilityFormData');
+                if (hasData) {
+                    // إظهار رسالة تأكيد للمتصفح
+                    e.preventDefault();
+                    e.returnValue = 'لديك بيانات غير محفوظة. هل تريد حقًا مغادرة الصفحة؟';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
