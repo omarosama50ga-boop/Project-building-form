@@ -402,6 +402,74 @@
             transform: translateY(-3px);
         }
         
+        .success-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            z-index: 2000;
+            max-width: 400px;
+            width: 90%;
+            display: none;
+            animation: popIn 0.5s ease;
+        }
+        
+        @keyframes popIn {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+        
+        .success-icon {
+            font-size: 4rem;
+            color: var(--success-color);
+            margin-bottom: 20px;
+        }
+        
+        .success-message h3 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .success-message p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 25px;
+        }
+        
+        .success-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+        
+        .success-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(44, 90, 160, 0.3);
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1500;
+            display: none;
+        }
+        
         @media (max-width: 768px) {
             body {
                 padding: 10px;
@@ -443,6 +511,11 @@
                 margin-top: 10px;
                 width: 100%;
             }
+            
+            .success-message {
+                padding: 25px;
+                max-width: 90%;
+            }
         }
     </style>
 </head>
@@ -451,7 +524,7 @@
         <div class="header">
             <div class="header-content">
                 <h1>نموذج دراسة جدوى المشروع</h1>
-                <h2>استمارة تقييم المشاريع الاستثمارية - النسخة المحسنة</h2>
+                <h2>استمارة تقييم المشاريع الاستثمارية - النسخة النهائية</h2>
                 <div class="name-badge">
                     <i class="fas fa-user"></i> Omar Osama
                 </div>
@@ -810,6 +883,7 @@
                     <i class="fas fa-broom"></i> مسح النموذج
                 </button>
                 <div class="whatsapp-info">
+                    <i class="fab fa-whatsapp"></i> سيتم إرسال البيانات إلى الرقم: <strong>01556527636</strong>
                 </div>
             </div>
         </form>
@@ -818,6 +892,17 @@
     <!-- مؤشر حفظ البيانات -->
     <div class="save-indicator" id="saveIndicator">
         <i class="fas fa-save"></i> تم حفظ البيانات تلقائياً
+    </div>
+    
+    <!-- رسالة النجاح -->
+    <div class="overlay" id="successOverlay"></div>
+    <div class="success-message" id="successMessage">
+        <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h3>تم الإرسال بنجاح!</h3>
+        <p id="successMessageText">شكراً لتعبئة النموذج، سيتم التواصل معك قريباً.</p>
+        <button class="success-btn" onclick="closeSuccessMessage()">موافق</button>
     </div>
 
     <script>
@@ -885,8 +970,6 @@
                 
                 // تحديث شريط التقدم
                 updateProgressBar();
-                
-                console.log('تم تحميل البيانات المحفوظة مسبقاً');
             }
         }
         
@@ -950,24 +1033,44 @@
         // دالة لمسح النموذج
         function clearForm() {
             if (confirm('هل أنت متأكد من رغبتك في مسح جميع البيانات؟')) {
-                // مسح الحقول النصية
-                document.querySelectorAll('input[type="text"], input[type="number"], textarea, select').forEach(field => {
-                    field.value = '';
-                });
-                
-                // مسح خيارات checkbox
-                document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
-                    checkbox.checked = false;
-                });
-                
-                // مسح البيانات من LocalStorage
-                localStorage.removeItem('projectFeasibilityFormData');
-                
-                // إعادة تعيين شريط التقدم
-                updateProgressBar();
-                
+                resetForm();
                 alert('تم مسح النموذج بنجاح');
             }
+        }
+        
+        // دالة لإعادة تعيين النموذج
+        function resetForm() {
+            // مسح الحقول النصية
+            document.querySelectorAll('input[type="text"], input[type="number"], textarea, select').forEach(field => {
+                field.value = '';
+            });
+            
+            // مسح خيارات checkbox
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            
+            // مسح البيانات من LocalStorage
+            localStorage.removeItem('projectFeasibilityFormData');
+            
+            // إعادة تعيين شريط التقدم
+            updateProgressBar();
+            
+            // إعادة التركيز على أول حقل
+            document.getElementById('clientName').focus();
+        }
+        
+        // دالة لعرض رسالة النجاح
+        function showSuccessMessage(clientName) {
+            document.getElementById('successMessageText').textContent = `شكراً ${clientName}! تم إرسال بياناتك بنجاح وسيتم التواصل معك قريباً.`;
+            document.getElementById('successOverlay').style.display = 'block';
+            document.getElementById('successMessage').style.display = 'block';
+        }
+        
+        // دالة لإغلاق رسالة النجاح
+        function closeSuccessMessage() {
+            document.getElementById('successOverlay').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'none';
         }
         
         // دالة لإرسال النموذج
@@ -1062,11 +1165,13 @@
             // مسح البيانات من LocalStorage
             localStorage.removeItem('projectFeasibilityFormData');
             
-            // مسح النموذج
-            clearForm();
+            // مسح النموذج وإعادة تعيينه
+            resetForm();
             
-            // عرض رسالة تأكيد
-            alert(`شكرًا ${formData.clientName}! تم إرسال بياناتك بنجاح وسيتم التواصل معك قريبًا.`);
+            // عرض رسالة النجاح
+            setTimeout(() => {
+                showSuccessMessage(formData.clientName);
+            }, 500);
         }
         
         // دالة لتنسيق رسالة واتساب
@@ -1163,6 +1268,9 @@
                     e.returnValue = 'لديك بيانات غير محفوظة. هل تريد حقًا مغادرة الصفحة؟';
                 }
             });
+            
+            // إغلاق رسالة النجاح عند النقر على الخلفية
+            document.getElementById('successOverlay').addEventListener('click', closeSuccessMessage);
         });
     </script>
 </body>
